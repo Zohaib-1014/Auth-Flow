@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication System</title>
+    <link rel="stylesheet" href="/static/style.css">
+       
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="navigation">
+        <ul>
+            <li><a href="#" onclick="showPage('login')">Login</a></li>
+            <li><a href="#" onclick="showPage('register')">Register</a></li>
+            <li><a href="#" onclick="showPage('profile')" id="profileLink" class="hidden">Profile</a></li>
+            <li><a href="#" onclick="showPage('admin')" id="adminLink" class="hidden">Admin Panel</a></li>
+            <li><a href="#" onclick="logout()" id="logoutLink" class="hidden">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Login Page -->
+        <div id="loginPage" class="auth-container">
+            <h2>Welcome Back</h2>
+            <div id="loginMessage"></div>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required placeholder="Enter your password">
+                </div>
+                <button type="submit">Sign In</button>
+            </form>
+            <div class="link">
+                <a href="#" onclick="showPage('register')">Don't have an account? Create one</a>
+            </div>
+            <div class="link">
+                <a href="#" onclick="showPage('forgot-password')">Forgot your password?</a>
+            </div>
+        </div>
+
+        <!-- Register Page -->
+        <div id="registerPage" class="auth-container hidden">
+            <h2>Create Account</h2>
+            <div id="registerMessage"></div>
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="registerEmail">Email Address</label>
+                    <input type="email" id="registerEmail" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="registerUsername">Username</label>
+                    <input type="text" id="registerUsername" required placeholder="Choose a username">
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" required placeholder="Create a password">
+                </div>
+                <button type="submit">Create Account</button>
+            </form>
+            <div class="link">
+                <a href="#" onclick="showPage('login')">Already have an account? Sign in</a>
+            </div>
+        </div>
+
+        <!-- Email Verification Page -->
+        <div id="verifyPage" class="auth-container hidden">
+            <h2>Verify Your Email</h2>
+            <div id="verifyMessage"></div>
+            <p style="text-align: center; margin-bottom: 20px; color: #718096;">
+                We've sent a verification code to your email address. Please enter it below.
+            </p>
+            <form id="verifyForm" onsubmit="handleVerify(event)">
+                <div class="form-group">
+                    <label for="verifyEmail">Email Address</label>
+                    <input type="email" id="verifyEmail" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="verifyCode">Verification Code</label>
+                    <input type="text" id="verifyCode" required placeholder="Enter verification code">
+                </div>
+                <button type="submit">Verify Email</button>
+            </form>
+        </div>
+
+        <!-- Forgot Password Page -->
+        <div id="forgotPasswordPage" class="auth-container hidden">
+            <h2>Reset Password</h2>
+            <div id="forgotMessage"></div>
+            <p style="text-align: center; margin-bottom: 20px; color: #718096;">
+                Enter your email address and we'll send you a reset code.
+            </p>
+            <form id="forgotForm" onsubmit="handleForgotPassword(event)">
+                <div class="form-group">
+                    <label for="forgotEmail">Email Address</label>
+                    <input type="email" id="forgotEmail" required placeholder="Enter your email">
+                </div>
+                <button type="submit">Send Reset Code</button>
+            </form>
+            <div class="link">
+                <a href="#" onclick="showPage('login')">Back to Sign In</a>
+            </div>
+        </div>
+
+        <!-- Reset Password Page -->
+        <div id="resetPasswordPage" class="auth-container hidden">
+            <h2>Create New Password</h2>
+            <div id="resetMessage"></div>
+            <form id="resetForm" onsubmit="handleResetPassword(event)">
+                <div class="form-group">
+                    <label for="resetEmail">Email Address</label>
+                    <input type="email" id="resetEmail" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="resetCode">Reset Code</label>
+                    <input type="text" id="resetCode" required placeholder="Enter reset code">
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" required placeholder="Enter new password">
+                </div>
+                <button type="submit">Reset Password</button>
+            </form>
+            <div class="link">
+                <a href="#" onclick="showPage('login')">Back to Sign In</a>
+            </div>
+        </div>
+
+        <!-- Change Password Page -->
+        <div id="changePasswordPage" class="auth-container hidden">
+            <h2>Change Password</h2>
+            <div id="changeMessage"></div>
+            <form id="changeForm" onsubmit="handleChangePassword(event)">
+                <div class="form-group">
+                    <label for="changeEmail">Email Address</label>
+                    <input type="email" id="changeEmail" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="oldPassword">Current Password</label>
+                    <input type="password" id="oldPassword" required placeholder="Enter current password">
+                </div>
+                <div class="form-group">
+                    <label for="changeNewPassword">New Password</label>
+                    <input type="password" id="changeNewPassword" required placeholder="Enter new password">
+                </div>
+                <button type="submit">Update Password</button>
+            </form>
+            <div class="link">
+                <a href="#" onclick="showPage('profile')">Back to Profile</a>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profilePage" class="auth-container hidden">
+            <h2>My Profile</h2>
+            <div id="profileMessage"></div>
+            <div class="profile-info" id="profileInfo">
+                <!-- Profile info will be loaded here -->
+            </div>
+            <button onclick="showPage('change-password')" class="secondary-btn">Change Password</button>
+            
+        </div>
+
+        <!-- Admin Panel -->
+        <div id="adminPage" class="hidden">
+            <div class="container">
+                <h1>Admin Dashboard</h1>
+                <div id="adminMessage"></div>
+                
+                <!-- Admin Stats -->
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <h3>Total Users</h3>
+                        <p id="totalUsers">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Users</h3>
+                        <p id="activeUsers">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Blocked Users</h3>
+                        <p id="blockedUsers">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Verified Users</h3>
+                        <p id="verifiedUsers">0</p>
+                    </div>
+                </div>
+
+                <!-- Admin Actions -->
+                <div class="admin-sections">
+                    <!-- User Management Section -->
+                    <div class="admin-section">
+                        <div class="section-header">
+                            <h2>User Management</h2>
+                        </div>
+                        
+                        <div class="admin-controls">
+                            <input type="text" id="searchUser" placeholder="Search by email or username..." onkeyup="searchUsers()">
+                            <select id="filterRole" onchange="filterUsers()">
+                                <option value="">All Roles</option>
+                                <option value="user">Users Only</option>
+                                <option value="admin">Admins Only</option>
+                            </select>
+                            <select id="filterStatus" onchange="filterUsers()">
+                                <option value="">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="blocked">Blocked</option>
+                                <option value="verified">Verified</option>
+                                <option value="unverified">Unverified</option>
+                            </select>
+                            <button onclick="loadUsers()" class="action-button">
+                                <span id="refreshIcon">🔄</span> Refresh
+                            </button>
+                        </div>
+                        
+                        <table class="user-table" id="usersTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Email</th>
+                                    <th>Username</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Verified</th>
+                                    <th>Blocked</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <tr>
+                                    <td colspan="9" class="empty-state">
+                                        Loading users... Please wait.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Create New Account Section -->
+                    <div class="admin-section create-account-section">
+                        <div class="section-header">
+                            <h2>Create New Account</h2>
+                        </div>
+                        
+                        <form id="createAccountForm" onsubmit="createAccount(event)" class="admin-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="accountType">Account Type</label>
+                                    <select id="accountType" required>
+                                        <option value="">Select Account Type</option>
+                                        <option value="user">Regular User</option>
+                                        <option value="admin">Admin User</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="newAccountEmail">Email Address</label>
+                                    <input type="email" id="newAccountEmail" required placeholder="Enter email address">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="newAccountUsername">Username</label>
+                                    <input type="text" id="newAccountUsername" required placeholder="Enter username">
+                                </div>
+                                <div class="form-group">
+                                    <label for="newAccountPassword">Password</label>
+                                    <input type="password" id="newAccountPassword" required placeholder="Enter password">
+                                </div>
+                            </div>
+                            
+                            <div class="checkbox-container">
+                                <input type="checkbox" id="skipVerification">
+                                <label for="skipVerification">Skip email verification (Auto-verify account)</label>
+                            </div>
+                            
+                            <button type="submit" class="success-btn">Create Account</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // API Configuration
+        const API_URL = window.location.origin || 'http://localhost:8000';
+        const STORAGE_KEYS = {
+            ACCESS_TOKEN: 'access_token',
+            REFRESH_TOKEN: 'refresh_token',
+            USER_EMAIL: 'user_email',
+            USER_ROLE: 'user_role'
+        };
+
+        // Utility Functions
+        function showPage(page) {
+            document.querySelectorAll('.auth-container, #adminPage').forEach(el => {
+                el.classList.add('hidden');
+            });
+            
+            switch(page) {
+                case 'login':
+                    document.getElementById('loginPage').classList.remove('hidden');
+                    break;
+                case 'register':
+                    document.getElementById('registerPage').classList.remove('hidden');
+                    break;
+                case 'verify':
+                    document.getElementById('verifyPage').classList.remove('hidden');
+                    break;
+                case 'forgot-password':
+                    document.getElementById('forgotPasswordPage').classList.remove('hidden');
+                    break;
+                case 'reset-password':
+                    document.getElementById('resetPasswordPage').classList.remove('hidden');
+                    break;
+                case 'change-password':
+                    document.getElementById('changePasswordPage').classList.remove('hidden');
+                    break;
+                case 'profile':
+                    if (isLoggedIn()) {
+                        document.getElementById('profilePage').classList.remove('hidden');
+                        loadProfile();
+                    } else {
+                        showPage('login');
+                    }
+                    break;
+                case 'admin':
+                    if (isLoggedIn() && localStorage.getItem(STORAGE_KEYS.USER_ROLE) === 'admin') {
+                        document.getElementById('adminPage').classList.remove('hidden');
+                        loadUsers();
+                    } else {
+                        showPage('login');
+                    }
+                    break;
+            }
+        }
+
+        function isLoggedIn() {
+            return localStorage.getItem(STORAGE_KEYS.ACCESS_TOKEN) !== null;
+        }
+
+        function updateNavigation() {
+            const profileLink = document.getElementById('profileLink');
+            const adminLink = document.getElementById('adminLink');
+            const logoutLink = document.getElementById('logoutLink');
+            
+            if (isLoggedIn()) {
+                profileLink.classList.remove('hidden');
+                logoutLink.classList.remove('hidden');
+                
+                if (localStorage.getItem(STORAGE_KEYS.USER_ROLE) === 'admin') {
+                    adminLink.classList.remove('hidden');
+                }
+            } else {
+                profileLink.classList.add('hidden');
+                adminLink.classList.add('hidden');
+                logoutLink.classList.add('hidden');
+            }
+        }
+
+        function showMessage(elementId, message, isError = false) {
+            const messageEl = document.getElementById(elementId);
+            messageEl.className = isError ? 'message error-message' : 'message success-message';
+            messageEl.textContent = message;
+            setTimeout(() => {
+                messageEl.textContent = '';
+                messageEl.className = '';
+            }, 5000);
+        }
+
+        function setLoading(button, isLoading) {
+            if (isLoading) {
+                button.disabled = true;
+                button.classList.add('loading');
+                button.originalText = button.textContent;
+                button.textContent = 'Loading...';
+            } else {
+                button.disabled = false;
+                button.classList.remove('loading');
+                button.textContent = button.originalText || button.textContent.replace('Loading...', '');
+            }
+        }
+
+        // Authentication Functions
+        async function handleLogin(event) {
+            event.preventDefault();
+            const submitButton = event.target.querySelector('button[type="submit"]');
+            setLoading(submitButton, true);
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            try {
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN, data.access_token);
+                    localStorage.setItem(STORAGE_KEYS.REFRESH_TOKEN, data.refresh_token);
+                    localStorage.setItem(STORAGE_KEYS.USER_EMAIL, email);
+                    
+                    const tokenPayload = JSON.parse(atob(data.access_token.split('.')[1]));
+                    localStorage.setItem(STORAGE_KEYS.USER_ROLE, tokenPayload.role);
+                    
+                    updateNavigation();
+                    showMessage('loginMessage', 'Login successful!');
+                    setTimeout(() => showPage('profile'), 1000);
+                } else {
+                    showMessage('loginMessage', data.detail || 'Login failed', true);
+                }
+            } catch (error) {
+                showMessage('loginMessage', 'Network error occurred', true);
+            } finally {
+                setLoading(submitButton, false);
+            }
+        }
+
+        async function handleRegister(event) {
+            event.preventDefault();
+            const submitButton = event.target.querySelector('button[type="submit"]');
+            setLoading(submitButton, true);
+            
+            const email = document.getElementById('registerEmail').value;
+            const username = document.getElementById('registerUsername').value;
+            const password = document.getElementById('registerPassword').value;
+            
+            try {
+                const response = await fetch(`${API_URL}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, username, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showMessage('registerMessage', data.msg || 'Registration successful!');
+                    document.getElementById('verifyEmail').value = email;
+                    setTimeout(() => showPage('verify'), 1000);
+                } else {
+                    showMessage('registerMessage', data.detail || 'Registration failed', true);
+                }
+            } catch (error) {
+                showMessage('registerMessage', 'Network error occurred', true);
+            } finally {
+                setLoading(submitButton, false);
+            }
+        }
+
+        async function handleVerify(event) {
+            event.preventDefault();
+            const submitButton = event.target.querySelector('button[type="submit"]');
+            setLoading(submitButton, true);
+            
+            const email = document.getElementById('verifyEmail').value;
+            const code = document.getElementById('verifyCode').value;
+            
+            try {
+                const response = await fetch(`${API_URL}/auth/confirm`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, code })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showMessage('verifyMessage', data.msg || 'Email verified successfully!');
+                    setTimeout(() => showPage('login'), 1000);
+                } else {
+                    showMessage('verifyMessage', data.detail || 'Verification failed', true);
+                }
+            } catch (error) {
+                showMessage('verifyMessage', 'Network error occurred', true);
+            } finally {
+                setLoading(submitButton, false);
+            }
+        }
+
+        async function handleForgotPassword(event) {
+            event.preventDefault();
+            const submitButton = event.target.querySelector('button[type="submit"]');
+            setLoading(submitButton, true);
+            
+            const email = document.getElementById('forgotEmail').value;
+            
+            try {
+                const response = await fetch(`${API_URL}/auth/forget-password`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showMessage('forgotMessage', data.msg || 'Reset code sent!');
+                    document.getElementById('resetEmail').value = email;
+                    setTimeout(() => showPage('reset-password'), 1000);
+                } else {
+                    showMessage('forgotMessage', data.detail || 'Failed to send reset code', true);
+                }
+            } catch (error) {
+                showMessage('forgotMessage', 'Network error occurred', true);
+            } finally {
+                setLoading(submitButton, false);
+            }
+        }
+
+        async function handleResetPassword(event) {
+            event.preventDefault();
+            const submitButton = event.target.querySelector('button[type="submit"]');
+            setLoading(submitButton, true);
+            
+            const email = document.getElementById('resetEmail').value;
+            const code = document.getElementById('resetCode').value;
+            const new_password = document.getElementById('newPassword').value;
+            
+            try {
+                const response = await fetch(`${API_URL}/auth/reset-password`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, code, new_password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showMessage('resetMessage', data.msg || 'Password reset successfully!');
+                    setTimeout(() => showPage('login'), 1000);
+                } else {
+                    showMessage('resetMessage', data.detail || 'Password reset failed', true);
+                }
+            } catch (error) {
+                showMessage('resetMessage', 'Network error occurred', true);
+            } finally {
+                setLoading(submitButton, false);
+            }
+        }
+
+        async function handleChangePassword(event) {
+            event.preventDefault();
+            const submitButton = event.target.querySelector('button[type="submit"]');
+            setLoading(submitButton, true);
+            
+            const email = document.getElementById('changeEmail').value;
+            const old_password = document.getElementById('oldPassword').value;
+            const new_password = document.getElementById('changeNewPassword').value;
+            const access_token = localStorage.getItem(STORAGE_KEYS.ACCESS_TOKEN);
+            
+            try {
+                const response = await fetch(`${API_URL}/auth/change-password`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, old_password, new_password, access_token })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showMessage('changeMessage', data.msg || 'Password changed successfully!');
+                    setTimeout(() => showPage('profile'), 1000);
+                } else {
+                    showMessage('changeMessage', data.detail || 'Password change failed', true);
+                }
+            } catch (error) {
+                showMessage('changeMessage', 'Network error occurred', true);
+            } finally {
+                setLoading(submitButton, false);
+            }
+        }
+
+        // Profile Functions
+        async function loadProfile() {
+            const email = localStorage.getItem(STORAGE_KEYS.USER_EMAIL);
+            const access_token = localStorage.getItem(STORAGE_KEYS.ACCESS_TOKEN);
+            
+            if (!email || !access_token) {
+                showPage('login');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/user/profile`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, access_token })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    document.getElementById('profileInfo').innerHTML = `
+                        <p><strong>ID:</strong> ${data.id}</p>
+                        <p><strong>Username:</strong> ${data.username}</p>
+                        <p><strong>Email:</strong> ${data.email}</p>
+                        <p><strong>Role:</strong> ${data.role}</p>
+                        <p><strong>Account Status:</strong> <span class="status-indicator ${data.is_active ? 'active' : 'inactive'}">${data.is_active ? 'Active' : 'Inactive'}</span></p>
+                        <p><strong>Email Verified:</strong> <span class="status-indicator ${data.is_verified ? 'verified' : 'unverified'}">${data.is_verified ? 'Yes' : 'No'}</span></p>
+                    `;
+                    
+                    document.getElementById('changeEmail').value = data.email;
+                } else {
+                    showMessage('profileMessage', data.detail || 'Failed to load profile', true);
+                    if (response.status === 401) logout();
+                }
+            } catch (error) {
+                showMessage('profileMessage', 'Network error occurred', true);
+            }
+        }
+
+        // Admin Functions
+        async function loadUsers() {
+            const access_token = localStorage.getItem(STORAGE_KEYS.ACCESS_TOKEN);
+            const refreshIcon = document.getElementById('refreshIcon');
+            
+            refreshIcon.classList.add('refresh-indicator');
+            
+            try {
+                const response = await fetch(`${API_URL}/admin/users?access_token=${access_token}`);
+                const users = await response.json();
+                
+                if (response.ok) {
+                    window.allUsers = users;
+                    updateAdminStats(users);
+                    displayUsers(users);
+                    showMessage('adminMessage', 'Users loaded successfully!');
+                } else {
+                    showMessage('adminMessage', users.detail || 'Failed to load users', true);
+                }
+            } catch (error) {
+                showMessage('adminMessage', 'Network error occurred', true);
+            } finally {
+                refreshIcon.classList.remove('refresh-indicator');
+            }
+        }
+
+        function updateAdminStats(users) {
+            document.getElementById('totalUsers').textContent = users.length;
+            document.getElementById('activeUsers').textContent = users.filter(u => u.is_active).length;
+            document.getElementById('blockedUsers').textContent = users.filter(u => u.is_blocked).length;
+            document.getElementById('verifiedUsers').textContent = users.filter(u => u.is_verified).length;
+        }
+
+        function displayUsers(users) {
+            const tbody = document.getElementById('usersTableBody');
+            
+            if (users.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" class="empty-state">No users found</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = users.map(user => `
+                <tr>
+                    <td>${user.id}</td>
+                    <td>${user.email}</td>
+                    <td>${user.username}</td>
+                    <td><span class="badge ${user.role === 'admin' ? 'badge-admin' : 'badge-user'}">${user.role}</span></td>
+                    <td><span class="status-indicator ${user.is_active ? 'active' : 'inactive'}">${user.is_active ? '✅ Active' : '❌ Inactive'}</span></td>
+                    <td><span class="status-indicator ${user.is_verified ? 'verified' : 'unverified'}">${user.is_verified ? '✅ Yes' : '❌ No'}</span></td>
+                    <td><span class="status-indicator ${user.is_blocked ? 'blocked' : 'unblocked'}">${user.is_blocked ? '🚫 Yes' : '✅ No'}</span></td>
+                    <td>${user.created_at ? new Date(user.created_at).toLocaleDateString() : 'N/A'}</td>
+                    <td>
+                        <div class="user-actions">
+                            ${user.is_blocked ? 
+                                `<button onclick="unblockUser('${user.email}')" class="success-btn">Unblock</button>` :
+                                `<button onclick="blockUser('${user.email}')" class="danger-btn">Block</button>`
+                            }
+                            ${user.role === 'user' ? 
+                                `<button onclick="makeAdmin('${user.email}')" class="warning-btn">Make Admin</button>` :
+                                ''
+                            }
+                            ${user.email !== localStorage.getItem(STORAGE_KEYS.USER_EMAIL) && user.role === 'admin' ? 
+                                `<button onclick="removeAdmin('${user.email}')" class="secondary-btn">Remove Admin</button>` :
+                                ''
+                            }
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function searchUsers() {
+            if (!window.allUsers) return;
+            applyFilters();
+        }
+
+        function filterUsers() {
+            if (!window.allUsers) return;
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const searchTerm = document.getElementById('searchUser').value.toLowerCase();
+            const roleFilter = document.getElementById('filterRole').value;
+            const statusFilter = document.getElementById('filterStatus').value;
+            
+            let filteredUsers = window.allUsers.filter(user => {
+                const matchesSearch = !searchTerm || 
+                    user.email.toLowerCase().includes(searchTerm) || 
+                    user.username.toLowerCase().includes(searchTerm);
+                
+                const matchesRole = !roleFilter || user.role === roleFilter;
+                
+                let matchesStatus = true;
+                if (statusFilter) {
+                    switch(statusFilter) {
+                        case 'active': matchesStatus = user.is_active; break;
+                        case 'blocked': matchesStatus = user.is_blocked; break;
+                        case 'verified': matchesStatus = user.is_verified; break;
+                        case 'unverified': matchesStatus = !user.is_verified; break;
+                    }
+                }
+                
+                return matchesSearch && matchesRole && matchesStatus;
+            });
+            
+            displayUsers(filteredUsers);
+        }
+
+        async function createAccount(event) {
+            event.preventDefault();
+            const submitButton = event.target.querySelector('button[type="submit"]');
+            setLoading(submitButton, true);
+            
+            const accountType = document.getElementById('accountType').value;
+            const email = document.getElementById('newAccountEmail').value;
+            const username = document.getElementById('newAccountUsername').value;
+            const password = document.getElementById('newAccountPassword').value;
+            const skipVerification = document.getElementById('skipVerification').checked;
+            const access_token = localStorage.getItem(STORAGE_KEYS.ACCESS_TOKEN);
+            
+            try {
+                // Try admin endpoint first
+                let response = await fetch(`${API_URL}/admin/create-user`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        email, username, password, 
+                        role: accountType,
+                        skip_verification: skipVerification,
+                        access_token 
+                    })
+                });
+                
+                // If admin endpoint doesn't exist, fall back to regular registration
+                if (response.status === 404) {
+                    response = await fetch(`${API_URL}/auth/register`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email, username, password })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (response.ok) {
+                        let successMessage = `${accountType.charAt(0).toUpperCase() + accountType.slice(1)} account created successfully!`;
+                        
+                        // If admin role was selected, attempt to promote after creation
+                        if (accountType === 'admin') {
+                            try {
+                                const promoteResponse = await fetch(`${API_URL}/admin/make-admin`, {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({ email, access_token })
+                                });
+                                
+                                if (promoteResponse.ok) {
+                                    successMessage += ' User promoted to admin.';
+                                } else {
+                                    successMessage += ' (Note: Admin promotion failed - please promote manually)';
+                                }
+                            } catch (error) {
+                                successMessage += ' (Note: Admin promotion failed - please promote manually)';
+                            }
+                        }
+                        
+                        if (!skipVerification) {
+                            successMessage += ' Verification email sent.';
+                        }
+                        
+                        showMessage('adminMessage', successMessage);
+                        document.getElementById('createAccountForm').reset();
+                        await loadUsers();
+                    } else {
+                        showMessage('adminMessage', data.detail || `Failed to create ${accountType}`, true);
+                    }
+                } else {
+                    // Admin endpoint worked
+                    const data = await response.json();
+                    
+                    if (response.ok) {
+                        showMessage('adminMessage', `${accountType.charAt(0).toUpperCase() + accountType.slice(1)} account created successfully!${skipVerification ? ' (Auto-verified)' : ' Verification email sent.'}`);
+                        document.getElementById('createAccountForm').reset();
+                        await loadUsers();
+                    } else {
+                        showMessage('adminMessage', data.detail || `Failed to create ${accountType}`, true);
+                    }
+                }
+            } catch (error) {
+                showMessage('adminMessage', 'Network error occurred while creating account', true);
+                console.error('Create account error:', error);
+            } finally {
+                setLoading(submitButton, false);
+            }
+        }
+
+        async function makeAdmin(email) {
+            if (!confirm(`Are you sure you want to make ${email} an admin?`)) return;
+            
+            const access_token = localStorage.getItem(STORAGE_KEYS.ACCESS_TOKEN);
+            
+            try {
+                const response = await fetch(`${API_URL}/admin/make-admin`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, access_token })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showMessage('adminMessage', data.message || 'User promoted to admin successfully!');
+                    await loadUsers();
+                } else {
+                    showMessage('adminMessage', data.detail || 'Failed to make admin', true);
+                }
+            } catch (error) {
+                showMessage('adminMessage', 'Network error occurred', true);
+            }
+        }
+
+        async function removeAdmin(email) {
+            if (!confirm(`Are you sure you want to remove admin role from ${email}?`)) return;
+            
+            const access_token = localStorage.getItem(STORAGE_KEYS.ACCESS_TOKEN);
+            
+            try {
+                const response = await fetch(`${API_URL}/admin/remove-admin`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, access_token })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showMessage('adminMessage', data.message || 'Admin role removed successfully!');
+                    await loadUsers();
+                } else {
+                    showMessage('adminMessage', data.detail || 'Failed to remove admin role', true);
+                }
+            } catch (error) {
+                showMessage('adminMessage', 'Network error occurred', true);
+            }
+        }
+
+        async function blockUser(email) {
+            if (!confirm(`Are you sure you want to block ${email}?`)) return;
+            
+            const access_token = localStorage.getItem(STORAGE_KEYS.ACCESS_TOKEN);
+            
+            try {
+                const response = await fetch(`${API_URL}/admin/block-user`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, access_token })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showMessage('adminMessage', data.message || 'User blocked successfully!');
+                    await loadUsers();
+                } else {
+                    showMessage('adminMessage', data.detail || 'Failed to block user', true);
+                }
+            } catch (error) {
+                showMessage('adminMessage', 'Network error occurred', true);
+            }
+        }
+
+        async function unblockUser(email) {
+            if (!confirm(`Are you sure you want to unblock ${email}?`)) return;
+            
+            const access_token = localStorage.getItem(STORAGE_KEYS.ACCESS_TOKEN);
+            
+            try {
+                const response = await fetch(`${API_URL}/admin/unblock-user`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, access_token })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showMessage('adminMessage', data.message || 'User unblocked successfully!');
+                    await loadUsers();
+                } else {
+                    showMessage('adminMessage', data.detail || 'Failed to unblock user', true);
+                }
+            } catch (error) {
+                showMessage('adminMessage', 'Network error occurred', true);
+            }
+        }
+
+        function logout() {
+            Object.values(STORAGE_KEYS).forEach(key => localStorage.removeItem(key));
+            updateNavigation();
+            showPage('login');
+        }
+
+        // Initialize Application
+        document.addEventListener('DOMContentLoaded', function() {
+            updateNavigation();
+            if (isLoggedIn()) {
+                showPage('profile');
+            } else {
+                showPage('login');
+            }
+        });
+    </script>
+</body>
+</html>
